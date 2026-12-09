@@ -1,9 +1,7 @@
 
 from fastapi import FastAPI
 from pydantic import BaseModel
-
 app = FastAPI()
-
 # Temporary storage
 fruits = []
 
@@ -52,3 +50,22 @@ def add_fruit(fruit: Fruit):
         "message": "Fruit added successfully",
         "data": new_fruit
     }
+    
+# Delete a fruit by name
+@app.delete("/fruits/{fruit_name}")
+def delete_fruit(fruit_name: str):
+
+    for fruit in fruits:
+        if fruit["name"].lower() == fruit_name.lower():
+
+            fruits.remove(fruit)
+
+            return {
+                "message": "Fruit deleted successfully",
+                "deleted_fruit": fruit
+            }
+
+    return {
+        "message": "Fruit not found"
+    }
+
