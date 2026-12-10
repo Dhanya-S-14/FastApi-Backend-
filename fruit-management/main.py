@@ -17,11 +17,18 @@ class Fruit(BaseModel):
 def home():
     return {"message": "Welcome to Fruit Management API"}
 
+#get fruit name  through name
+@app.get("/fruits/{name}")
+def get_fruit(name: str):
 
-# Get fruit by ID
-@app.get("/fruits/{fruit_id}")
-def get_fruit(fruit_id: int):
-    return {"fruit_id": fruit_id}
+    for fruit in fruits:
+        if fruit.name.lower() == name.lower():
+            return fruit
+
+    raise HTTPException(
+        status_code=404,
+        detail="Fruit not found"
+    )
 
 
 # Get all fruits
