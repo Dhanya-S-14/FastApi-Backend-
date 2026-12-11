@@ -75,4 +75,12 @@ def delete_fruit(fruit_name: str):
     return {
         "message": "Fruit not found"
     }
+@app.get("/fruits")
+def get_fruits(min_price: int):
+    result = []
 
+    for fruit in fruits:
+        if fruit["price"] >= min_price:
+            result.append(fruit)
+
+    return result
