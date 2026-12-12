@@ -84,3 +84,14 @@ def get_fruits(min_price: int):
             result.append(fruit)
 
     return result
+
+@app.get("/fruits/search")
+def search_fruit(name: str):
+
+    result = []
+
+    for fruit in fruits:
+        if name.lower() in fruit["name"].lower():
+            result.append(fruit)
+
+    return result
