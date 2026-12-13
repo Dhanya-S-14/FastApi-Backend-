@@ -95,3 +95,15 @@ def search_fruit(name: str):
             result.append(fruit)
 
     return result
+
+@app.get("/fruits/price-range")
+def search_by_price_range(min_price: float, max_price: float):
+
+    result = []
+
+    for fruit in fruits:
+        if min_price <= fruit["price"] <= max_price:
+            result.append(fruit)
+
+    return result
+
