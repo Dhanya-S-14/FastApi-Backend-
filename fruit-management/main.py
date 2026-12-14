@@ -106,4 +106,15 @@ def search_by_price_range(min_price: float, max_price: float):
             result.append(fruit)
 
     return result
+@app.get("/fruits/quantity")
+def search(min_quantity: int):
+    result = []
 
+    for i in fruits:
+        if i["quantity"] >= min_quantity:
+            result.append(i)
+
+    if len(result) == 0:
+        return {"message": "No fruits found"}
+
+    return result
