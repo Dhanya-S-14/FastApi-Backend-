@@ -118,3 +118,21 @@ def search(min_quantity: int):
         return {"message": "No fruits found"}
 
     return result
+@app.get("/fruits/low-stock")
+def low_stock(limit: int):
+    result = []
+
+    for one in fruits:
+        if one["quantity"] <= limit:
+            result.append({
+                "name": one["name"],
+                "quantity": one["quantity"]
+            })
+
+    if len(result) == 0:
+        return {"message": "No low stock fruits"}
+
+    return {
+        "message": "Low stock fruits found",
+        "fruits": result
+    }
