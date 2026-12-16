@@ -136,3 +136,11 @@ def low_stock(limit: int):
         "message": "Low stock fruits found",
         "fruits": result
     }
+@app.get("/fruits/search/{fruit_name}")
+def search_fruit(fruit_name: str):
+
+    for fruit in fruits:
+        if fruit["name"].lower() == fruit_name.lower():
+            return fruit
+
+    return {"message": "Fruit not found"}
