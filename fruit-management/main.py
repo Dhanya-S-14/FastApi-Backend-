@@ -144,3 +144,11 @@ def search_fruit(fruit_name: str):
             return fruit
 
     return {"message": "Fruit not found"}
+
+@app.get("/fruits/search/{name}")
+def search_fruit(name: str):
+    for one in fruits:
+        if one.name.lower() == name.lower():
+            return one
+
+    return {"message": "Fruit not found"}
