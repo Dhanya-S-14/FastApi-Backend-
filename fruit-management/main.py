@@ -152,3 +152,18 @@ def search_fruit(name: str):
             return one
 
     return {"message": "Fruit not found"}
+
+@app.get("/fruits/low-stock")
+def low_stock():
+    result = []
+
+    for fruit in fruits:
+        if fruit.quantity < 5:
+            result.append(fruit)
+
+    return {
+        "message": "Low stock fruits",
+        "count": len(result),
+        "fruits": result
+    }
+
