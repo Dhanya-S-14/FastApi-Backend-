@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi import HTTPException
 app = FastAPI()
 # Temporary storage
 fruits = []
@@ -166,4 +167,22 @@ def low_stock():
         "count": len(result),
         "fruits": result
     }
+
+
+
+@app.get("/fruits/search/{fruit_name}")
+def return_fruit(fruit_name: str):
+    result = []
+
+    for i in fruits:
+        if i.name.lower() == fruit_name.lower():
+            result.append(i)
+
+    if len(result) == 0:
+        raise HTTPException(
+            status_code=404,
+            detail="Not found. Check fruit name again"
+        )
+
+    return result
 
