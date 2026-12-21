@@ -186,3 +186,17 @@ def return_fruit(fruit_name: str):
 
     return result
 
+
+@app.get("/fruits/search/quantity")
+def get_fruit(min_quantity: int, max_quantity: int):
+
+    result = []
+
+    for i in fruits:
+        if i.quantity >= min_quantity and i.quantity <= max_quantity:
+            result.append(i.name)
+
+    if len(result) == 0:
+        raise HTTPException(status_code=404, detail="Not found")
+
+    return result
