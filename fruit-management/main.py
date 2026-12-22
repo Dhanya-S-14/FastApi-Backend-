@@ -200,3 +200,19 @@ def get_fruit(min_quantity: int, max_quantity: int):
         raise HTTPException(status_code=404, detail="Not found")
 
     return result
+@app.get("/fruits/inventory")
+def total():
+    fruit_inventory = {}
+    totals = 0
+
+    for i in fruits:
+        value = i.price * i.quantity
+
+        fruit_inventory[i.name] = value
+
+        totals += value
+
+    return {
+        "fruit_inventory": fruit_inventory,
+        "total_inventory_value": totals
+    }
