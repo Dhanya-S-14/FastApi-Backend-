@@ -216,3 +216,16 @@ def total():
         "fruit_inventory": fruit_inventory,
         "total_inventory_value": totals
     }
+@app.get("/fruits/sort-by-price")
+def sort_fruits():
+    if len(fruits) == 0:
+        raise HTTPException(
+            status_code=404,
+            detail="No fruits available"
+        )
+
+    result = sorted(fruits, key=lambda x: x.price, reverse=True)
+
+    return {
+        "sorted_fruits": result
+    }
