@@ -223,7 +223,14 @@ def sort_fruits():
             status_code=404,
             detail="No fruits available"
         )
+@app.get("/fruits/total-quantity")
+def total_quantity():
+    total = 0
 
+    for i in fruits:
+        total += i.quantity
+
+    return {"total_quantity": total}
     result = sorted(fruits, key=lambda x: x.price, reverse=True)
 
     return {
