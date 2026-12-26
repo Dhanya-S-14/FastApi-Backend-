@@ -236,3 +236,21 @@ def total_quantity():
     return {
         "sorted_fruits": result
     }
+@app.get("/fruits/most-expensive")
+def max_fruit():
+    max = float('-inf')
+
+    for i in fruits:
+        if max < i["price"]:
+            max = i["price"]
+
+    if len(fruits) == 0:
+        raise HTTPException(status_code=404, detail="Not found")
+
+    result = []
+
+    for k in fruits:
+        if max == k["price"]:
+            result.append(k)
+
+    return result
